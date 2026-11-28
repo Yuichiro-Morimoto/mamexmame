@@ -330,7 +330,8 @@ img,svg,canvas,video{max-width:100%}
    JS側の調整がそのまま効く）。 */
 .hero p,.card h2,.card h3,.sub,.note,.bean-name,.bean-origin,.bean-note,
 .flavor-box h3,.flavor-box p,.target-comment h3,.target-comment p,
-.suggest p,.buy-note,.axis-desc,.drag-hint,.word-box p,.saved-name,.saved-meta{
+.suggest p,.buy-note,.axis-desc,.drag-hint,.word-box p,.saved-name,.saved-meta,
+.comp-list,.daily-meta,.daily-comment{
   text-wrap:pretty;
 }
 /* === UI調整：チャートの主役感／操作様式の統一／文字階梯／sticky ===
@@ -365,7 +366,7 @@ a.buy-btn:hover,a.buy-btn:visited:hover{background:var(--accent2);border-color:v
 /* 3) ダークテーマでレーダー軸ラベルのコントラストを確保：
    明るいクリーム色＋暗い輪郭（paint-orderで文字の後ろに縁取り）で分離する */
 @media (prefers-color-scheme: dark){
-  svg text.axis-label{fill:#fff6e9;paint-order:stroke;stroke:#171210;stroke-width:3.5px;stroke-linejoin:round}
+  svg text.axis-label{fill:#fff6e9;font-weight:900;paint-order:stroke;stroke:#171210;stroke-width:4.5px;stroke-linejoin:round}
 }
 /* 文字階梯の是正：操作に関わる文字を最小段階（注記14px）に落とさない */
 .roast-scale{font-size:14px}
@@ -385,6 +386,42 @@ a.buy-btn:hover,a.buy-btn:visited:hover{background:var(--accent2);border-color:v
 #mainRadar.is-stuck svg{max-width:200px}
 @media(min-width:861px){#mainRadar.is-stuck svg{max-width:265px}}
 .chart-zone .axis-help{margin:12px 0 2px}
+/* === 逆引きモードのUI統一（ブレンドモードと同仕様） ===
+   1) チャートを面で区切る「ステージ」化し、上下の余白もブレンド側と揃える。
+   2) チャートの追従（sticky）：追従範囲は逆引き側の .chart-zone
+      （チャート＋軸解説＋スライダー＋プリセット）の中だけ。
+      追従中（.is-stuck）はブレンド側と同じく余白を詰め、チャートを
+      コンパクトにして画面を圧迫しない。
+   3) 逆引きスライダーをブレンド側（配合・焙煎度・温度）と同じ
+      太いピル型トラック＋大きな白いつまみに統一する。 */
+#targetRadar{background:var(--surface2);border:1px solid var(--line);border-radius:16px;padding:26px 8px 20px;margin:12px 0 8px;width:100%}
+#targetRadar svg{margin:0 auto;transition:max-width .25s ease}
+#targetRadar{position:sticky;top:6px;z-index:6}
+#targetRadar.is-stuck{padding:5px 6px 1px}
+#targetRadar.is-stuck svg{max-width:300px}
+@media(min-width:861px){#targetRadar.is-stuck svg{max-width:360px}}
+#targetSliders input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:20px;border-radius:999px;outline:none;cursor:pointer;padding:0;border:none;background:var(--line);touch-action:none}
+#targetSliders input[type=range]::-webkit-slider-runnable-track{height:20px;border-radius:999px;background:transparent}
+#targetSliders input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:32px;height:32px;border-radius:50%;background:#fff;border:3px solid #2a1e16;box-shadow:0 2px 8px rgba(0,0,0,.35);margin-top:-6px;cursor:grab}
+#targetSliders input[type=range]::-moz-range-track{height:20px;border-radius:999px;background:transparent}
+#targetSliders input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid #2a1e16;box-shadow:0 2px 8px rgba(0,0,0,.35);cursor:grab}
+#targetSliders input[type=range]:active::-webkit-slider-thumb{cursor:grabbing}
+#targetSliders input[type=range]:active::-moz-range-thumb{cursor:grabbing}
+/* 称賛ブロック：褒め言葉（見出し）と、その下の文章の間隔を少し広げる */
+.target-praise{margin:0 0 12px}
+/* 提案カードのレーダーはカード幅いっぱいに近い大きさで表示する */
+.suggest-chart{display:flex;justify-content:center;margin:8px 0 4px}
+.suggest-chart svg{width:100%;max-width:360px;height:auto;display:block}
+/* 説明チップス／見出しは「タップできる」と分かるよう点線の下線を付ける
+   （チャートの軸ラベルの下線と揃える） */
+.axis-chips button{text-decoration:underline dotted;text-underline-offset:3px}
+#modeReverse .slider-row label b{text-decoration:underline dotted;text-underline-offset:3px}
+/* 今日のおすすめブレンド */
+.daily-main{display:flex;justify-content:space-between;align-items:center;gap:12px 16px;flex-wrap:wrap}
+.daily-name{font-family:"Shippori Mincho",serif;font-size:22px;font-weight:800;line-height:1.4}
+.daily-meta{font-size:15px;color:var(--muted);-webkit-text-fill-color:var(--muted);margin:2px 0 0;line-height:1.6}
+.daily-comment{font-size:16px;margin:6px 0 0;line-height:1.65}
+.comp-list{font-size:15px;line-height:1.6}
 </style>
 </head>
 <body>
@@ -413,12 +450,13 @@ a.buy-btn:hover,a.buy-btn:visited:hover{background:var(--accent2);border-color:v
       <div>
         <div class="card">
           <p class="sub">銘柄はスライダー上のプルダウン、または銘柄ライブラリで選べます。配分はスライダー1本で指定できます。</p>
+          <p class="note" style="margin:-6px 0 12px">初めての方は、まず比率、次に焙煎度、最後にお湯の温度の順に触るのがおすすめです。</p>
           <div id="slots"></div>
 
           <div class="chart-zone">
           <div class="sticky-sentinel" id="stickySentinel" aria-hidden="true"></div>
           <div class="radar-wrap" id="mainRadar"></div>
-          <p class="note" style="text-align:center;margin:0 0 12px">数値は目安です。焙煎度・ロットで変わります。</p>
+          <p class="note" style="text-align:center;margin:0 0 12px">数値は一般的なカッピング評価をもとにした目安です。焙煎度・ロットで変わります。</p>
 
           <div class="roast-box" id="roastBox">
             <div class="roast-head"><span class="temp-label">焙煎度</span><span class="roast-value" data-roast-value>中煎り</span></div>
@@ -494,6 +532,12 @@ a.buy-btn:hover,a.buy-btn:visited:hover{background:var(--accent2);border-color:v
     </div>
 
     <div class="card" style="margin-top:18px">
+      <h2>今日のおすすめブレンド</h2>
+      <p class="sub">日替わりで1つ、その日の気分に寄せた配合を紹介します。</p>
+      <div id="dailyBlend"></div>
+    </div>
+
+    <div class="card" style="margin-top:18px">
       <h2>おすすめプリセット</h2>
       <p class="sub">迷ったらここから。ワンタップで配合が入ります。</p>
       <div class="preset-row">
@@ -524,12 +568,11 @@ a.buy-btn:hover,a.buy-btn:visited:hover{background:var(--accent2);border-color:v
           </div>
         </div>
         <p class="sub">レーダーの頂点をドラッグするか、下のスライダーで調整してください。</p>
+        <div class="chart-zone">
+        <div class="sticky-sentinel" id="stickySentinelReverse" aria-hidden="true"></div>
         <div class="radar-wrap" id="targetRadar"></div>
         <div class="axis-help" id="axisHelpReverse">
-          <div class="axis-chips" role="group" aria-label="軸の説明">
-            <button type="button" onclick="showAxisDesc('苦味','Reverse',this)">苦味</button><button type="button" onclick="showAxisDesc('酸味','Reverse',this)">酸味</button><button type="button" onclick="showAxisDesc('甘み','Reverse',this)">甘み</button><button type="button" onclick="showAxisDesc('コク','Reverse',this)">コク</button><button type="button" onclick="showAxisDesc('香り','Reverse',this)">香り</button><button type="button" onclick="showAxisDesc('すっきり','Reverse',this)">すっきり</button>
-          </div>
-          <p class="axis-desc" id="axisDescReverse">軸の名前（チャートの文字やボタン）をタップすると、一言説明が出ます。</p>
+          <p class="axis-desc" id="axisDescReverse">軸の名前（チャートの文字やスライダーの見出し）をタップすると、一言説明が出ます。</p>
         </div>
         <p class="drag-hint">頂点の丸をドラッグできます</p>
         <div id="targetSliders" class="sliders"></div>
@@ -539,6 +582,7 @@ a.buy-btn:hover,a.buy-btn:visited:hover{background:var(--accent2);border-color:v
           <button onclick="setTarget([2,3,5,3.5,4,4])">甘くまろやか</button>
           <button onclick="setTarget([3,3,3,3,3,3])">ど真ん中バランス</button>
         </div>
+        </div><!-- /chart-zone -->
       </div>
       <div class="card">
         <div class="suggest-heading">
@@ -566,7 +610,7 @@ a.buy-btn:hover,a.buy-btn:visited:hover{background:var(--accent2);border-color:v
   </div>
 
   <footer class="site-footer">
-    <p>©マメ×マメ　made by Molly</p>
+    <p>©マメ×マメ　made by <a href="https://yuichiro-morimoto.github.io/" target="_blank" rel="noopener">Molly</a></p>
   </footer>
 </div>
 
@@ -575,7 +619,7 @@ a.buy-btn:hover,a.buy-btn:visited:hover{background:var(--accent2);border-color:v
    「世界の音で目覚める」と同じ方式：ボタンから専用フォームへ遷移し、
    回答（種類／内容／連絡先任意）はフォーム側のスプレッドシートに記録される。
    実際のフォームを作成したら、この1か所だけを実URLに差し替える。 */
-const FEEDBACK_FORM_URL = "";
+const FEEDBACK_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSfMb73gEs-u_8bm94ff_rUFspYhqDBKp5HYGY4SNlKV0mR_BQ/viewform";
 const AXES = ["苦味","酸味","甘み","コク","香り","すっきり"];
 const AXIS_DESCS = {
   "苦味":"ローストの香ばしさやチョコのようなほろ苦さ。高いほど大人の味になります。",
@@ -691,26 +735,28 @@ function deleteSavedBlend(idx){
 function dismissSharedBanner(){ const b=document.getElementById('sharedBanner'); if(b) b.classList.add('hidden'); }
 function showSharedBanner(){ const b=document.getElementById('sharedBanner'); if(!b) return; const lbl=document.getElementById('sharedBannerLabel'); if(lbl) lbl.textContent=shareBlendLabel()+" ／ "+ROAST_NAMES[roastLevel]+" ／ "+waterTemp+"℃。"; b.classList.remove('hidden'); }
 
-/* 購入リンクは「銘柄名＋コーヒー豆」の検索URLで統一し、
+/* 購入リンクは「銘柄名＋焙煎度の語＋コーヒー豆」の検索URLで統一し、
    ここでアフィリエイトのトラッキングIDを付与する（全購入リンク共通）。
+   焙煎度の語は、ブレンド画面では現在選択中の焙煎度、逆引きの提案では
+   各案の「おすすめの煎り」を渡し、検索結果が狙いの煎りに寄るようにする。
    Amazon: アソシエイトID tag=newplain01-22
    楽天: hgc識別子経由で pc= に楽天市場検索URLをエンコードして入れる */
 const AMAZON_TAG = "newplain01-22";
 const RAKUTEN_HGC = "298469ee.301638ac.298469ef.c39dde35";
-function shopURL(store, beanName){
-  const q = encodeURIComponent(beanName + " コーヒー豆");
+function shopURL(store, beanName, roastWord){
+  const q = encodeURIComponent(beanName + (roastWord ? " " + roastWord : "") + " コーヒー豆");
   if(store==="amazon") return "https://www.amazon.co.jp/s?k=" + q + "&tag=" + AMAZON_TAG;
   const rakutenTarget = "https://search.rakuten.co.jp/search/mall/" + q + "/";
   return "https://hb.afl.rakuten.co.jp/hgc/" + RAKUTEN_HGC + "/?pc=" + encodeURIComponent(rakutenTarget);
 }
-function buyLinksHTML(beanName){
-  return '<a class="buy-btn" href="'+shopURL('amazon',beanName)+'" target="_blank" rel="sponsored noopener">Amazonで探す</a><a class="buy-btn" href="'+shopURL('rakuten',beanName)+'" target="_blank" rel="sponsored noopener">楽天で探す</a>';
+function buyLinksHTML(beanName, roastWord){
+  return '<a class="buy-btn" href="'+shopURL('amazon',beanName,roastWord)+'" target="_blank" rel="sponsored noopener">Amazonで探す</a><a class="buy-btn" href="'+shopURL('rakuten',beanName,roastWord)+'" target="_blank" rel="sponsored noopener">楽天で探す</a>';
 }
 function renderBuy(){
   const total=blend.reduce((a,b)=>a+b.ratio,0)||1;
   const rows=blend.map(s=>{
     const b=BEANS[s.id];
-    return '<div class="buy-row"><div class="buy-bean"><b>'+b.name+'</b><span>'+Math.round(s.ratio/total*100)+'%</span></div><div class="buy-links">'+buyLinksHTML(b.name)+'</div></div>';
+    return '<div class="buy-row"><div class="buy-bean"><b>'+b.name+'</b><span>'+Math.round(s.ratio/total*100)+'%</span></div><div class="buy-links">'+buyLinksHTML(b.name, ROAST_NAMES[roastLevel])+'</div></div>';
   }).join('');
   document.getElementById('buyBox').innerHTML='<h3>このブレンドの豆を買う</h3>'+rows+'<p class="buy-note">※ Amazon・楽天へのリンクはアフィリエイトリンクです。価格・在庫はリンク先でご確認ください。</p>';
 }
@@ -744,9 +790,12 @@ function radarSVG(values, size, opts){
   AXES.forEach((ax,i)=>{ const [x,y]=polar(cx,cy,R,i,6); s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+x+'" y2="'+y+'" stroke="#d8c8b8"/>'; const [lx,ly]=polar(cx,cy,R+labelOff,i,6); s+='<text class="axis-label" data-axis="'+ax+'" x="'+lx+'" y="'+ly+'" text-anchor="middle" dominant-baseline="middle" font-size="'+labelSize+'" font-weight="700" fill="currentColor" style="cursor:pointer">'+ax+'</text>'; });
   let pts = values.map((v,i)=>{ const [x,y]=polar(cx,cy,R*v/5,i,6); return x+','+y; }).join(' ');
   s+='<polygon class="radar-poly" points="'+pts+'" fill="'+(opts.fill||'rgba(183,121,63,0.5)')+'" stroke="none"/>';
-  /* 頂点ドットは表示しない（多角形の線と塗りのみ）。
-     逆引きのドラッグ用には、下の透明な .drag-dot（当たり判定）だけを残す。 */
+  /* ブレンド側のチャートは頂点ドットなし（塗りのみ）。
+     逆引きの目標チャートだけは、ドラッグできることが伝わるよう
+     頂点ドット（.drag-vertex）を表示し、その上に透明な .drag-dot
+     （当たり判定）を重ねる。 */
   if(opts.draggable){
+    values.forEach((v,i)=>{ const [x,y]=polar(cx,cy,R*v/5,i,6); s+='<circle class="drag-vertex" data-idx="'+i+'" cx="'+x+'" cy="'+y+'" r="'+ptR+'" fill="'+(opts.dotFill||'#6f3d1f')+'" stroke="#fff" stroke-width="2" pointer-events="none"/>'; });
     values.forEach((v,i)=>{ const [x,y]=polar(cx,cy,R*v/5,i,6); s+='<circle class="drag-dot" data-idx="'+i+'" cx="'+x+'" cy="'+y+'" r="'+hitR+'" fill="transparent" style="cursor:grab;touch-action:none"/>'; });
   }
   s+='</svg>';
@@ -892,6 +941,40 @@ function setRatio(i,val){ blend[i].ratio=Math.max(1,Math.min(10,parseInt(val)||1
 function resetBlend(){ blend=[{id:0,ratio:2},{id:1,ratio:3}]; renderAll(); }
 function applyPreset(p){ blend=p.map(x=>({id:x[0],ratio:x[1]})); setMode('blend'); renderAll(); window.scrollTo({top:0,behavior:'smooth'}); }
 
+/* 今日のおすすめブレンド：日替わりで1つ提示し、タップで配合・焙煎度・
+   温度までそのままセットする。並びは日付（ローカル日）で決まるため、
+   その日は誰が見ても同じ1つになる。 */
+const DAILY_BLENDS = [
+  {name:"朝の光ブレンド", parts:[{id:2,ratio:6},{id:4,ratio:4}], roast:1, temp:88, comment:"華やかなエチオピアを主役に、ブラジルで土台を支えた軽やかな朝の一杯。"},
+  {name:"深呼吸ブレンド", parts:[{id:0,ratio:5},{id:9,ratio:5}], roast:2, temp:90, comment:"ブルマンとコナ、まろやか同士の組み合わせ。ゆっくり香りを楽しみたい日に。"},
+  {name:"濃厚な午後ブレンド", parts:[{id:6,ratio:6},{id:3,ratio:4}], roast:3, temp:92, comment:"マンデリンの苦味とトラジャのコク。午後の集中や食後にどうぞ。"},
+  {name:"甘い休息ブレンド", parts:[{id:5,ratio:5},{id:12,ratio:5}], roast:2, temp:89, comment:"コロンビアとモカの甘み重ね。デザートと合わせたい、やさしい一杯。"},
+  {name:"爽やかリフレッシュ", parts:[{id:1,ratio:6},{id:10,ratio:4}], roast:0, temp:87, comment:"キリマンジャロのキレにゲイシャの華やかさ。気分を切り替えたい日に。"},
+  {name:"夜のまろやかブレンド", parts:[{id:11,ratio:7},{id:4,ratio:3}], roast:3, temp:91, comment:"デカフェ主体でカフェイン控えめ。夜のリラックス時間に寄り添う味。"},
+  {name:"王道バランスブレンド", parts:[{id:7,ratio:5},{id:4,ratio:5}], roast:2, temp:90, comment:"グアテマラの深みとブラジルの香ばしさ。迷ったらこれ、の王道配合。"}
+];
+function dailyIndex(){
+  const n=new Date();
+  const seed=n.getFullYear()*10000+(n.getMonth()+1)*100+n.getDate();
+  return seed % DAILY_BLENDS.length;
+}
+function renderDailyBlend(){
+  const el=document.getElementById('dailyBlend'); if(!el) return;
+  const d=DAILY_BLENDS[dailyIndex()];
+  const label=d.parts.map(p=>BEANS[p.id].short+' '+p.ratio).join(' ： ');
+  el.innerHTML='<div class="daily-main"><div style="flex:1;min-width:220px"><div class="daily-name">'+escapeHtml(d.name)+' <span aria-hidden="true">'+emojisForParts(d.parts).join('')+'</span></div><p class="daily-meta">'+escapeHtml(label)+' ／ '+ROAST_NAMES[d.roast]+' ／ お湯 '+d.temp+'℃</p><p class="daily-comment">'+escapeHtml(d.comment)+'</p></div><button class="btn" type="button" onclick="applyDailyBlend()">この配合をセット</button></div>';
+}
+function applyDailyBlend(){
+  const d=DAILY_BLENDS[dailyIndex()];
+  blend=d.parts.map(p=>({id:p.id, ratio:p.ratio}));
+  roastLevel=d.roast;
+  waterTemp=d.temp;
+  syncAdjustControls();
+  setMode('blend');
+  renderAll();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
 function fmtRatio(r){
   return String(Math.round(parseFloat(r)||0));
 }
@@ -1008,15 +1091,23 @@ function renderResult(){
 function renderAll(){ renderBeans(); renderSlots(); renderResult(); }
 
 /* Reverse */
+/* 逆引きスライダーのトラック塗り分け（ブレンド側スライダーと同じ見た目） */
+function targetSliderBg(v){
+  const n=Math.max(0.5,Math.min(5,parseFloat(v)||0.5));
+  const pct=((n-0.5)/4.5*100).toFixed(1);
+  return 'linear-gradient(to right, #b7793f 0%, #b7793f '+pct+'%, var(--line) '+pct+'%, var(--line) 100%)';
+}
 function renderTarget(){
-  document.getElementById('targetRadar').innerHTML = radarSVG(target,560,{fill:'rgba(111,61,31,0.48)',stroke:chartInk(),draggable:true,large:true});
+  document.getElementById('targetRadar').innerHTML = radarSVG(target,560,{fill:'rgba(111,61,31,0.48)',stroke:chartInk(),draggable:true,large:true,dotFill:chartAccent()});
   attachAxisLabels(document.getElementById('targetRadar'),'Reverse');
-  document.getElementById('targetSliders').innerHTML = AXES.map((ax,i)=>'<div class="slider-row"><label onclick="showAxisDesc(\''+ax+'\',\'Reverse\',null)" style="cursor:pointer" title="タップで説明"><b>'+ax+'</b></label><input type="range" min="0.5" max="5" step="0.5" value="'+target[i]+'" oninput="updateTarget('+i+',this.value)"><output>'+Math.round(target[i])+'</output></div>').join('');
+  document.getElementById('targetSliders').innerHTML = AXES.map((ax,i)=>'<div class="slider-row"><label onclick="showAxisDesc(\''+ax+'\',\'Reverse\',null)" style="cursor:pointer" title="タップで説明"><b>'+ax+'</b></label><input type="range" min="0.5" max="5" step="0.5" value="'+target[i]+'" style="background:'+targetSliderBg(target[i])+'" oninput="updateTarget('+i+',this.value)"><output>'+Math.round(target[i])+'</output></div>').join('');
   attachDrag();
   renderSuggestions();
 }
 function updateTarget(i,v){
   target[i]=parseFloat(v);
+  const rows=document.querySelectorAll('#targetSliders .slider-row');
+  if(rows[i]){ const inp=rows[i].querySelector('input'); if(inp) inp.style.background=targetSliderBg(target[i]); }
   // Do NOT rebuild the sliders while one is being dragged (that destroys the
   // active input and drops the drag). Update the chart + outputs in place.
   if(document.querySelector('#targetRadar svg')){
@@ -1035,7 +1126,7 @@ function updateRadarInPlace(){
   const cx=parseFloat(svg.dataset.cx), cy=parseFloat(svg.dataset.cy), R=parseFloat(svg.dataset.r);
   const pts=target.map((v,i)=>{ const p=polar(cx,cy,R*v/5,i,6); return p[0]+','+p[1]; }).join(' ');
   const poly=svg.querySelector('.radar-poly'); if(poly) poly.setAttribute('points',pts);
-  svg.querySelectorAll('.drag-dot').forEach(pt=>{
+  svg.querySelectorAll('.drag-dot,.drag-vertex').forEach(pt=>{
     const i=parseInt(pt.dataset.idx); const p=polar(cx,cy,R*target[i]/5,i,6);
     pt.setAttribute('cx',p[0]); pt.setAttribute('cy',p[1]);
   });
@@ -1045,7 +1136,7 @@ function updateRadarInPlace(){
 function syncTargetSliders(){
   document.querySelectorAll('#targetSliders .slider-row').forEach((row,i)=>{
     const input=row.querySelector('input'); const out=row.querySelector('output');
-    if(input) input.value=target[i];
+    if(input){ input.value=target[i]; input.style.background=targetSliderBg(target[i]); }
     if(out) out.textContent=Math.round(Number(target[i])||0);
   });
 }
@@ -1316,7 +1407,7 @@ function renderSuggestions(){
     const label=r.parts.map(p=>BEANS[p.id].short+' '+p.ratio).join(' ： ');
     const bar=r.parts.map((p,pi)=>'<div style="width:'+(p.ratio/total*100)+'%;background:'+COLORS[pi]+'"></div>').join('');
     const comp=r.parts.map((p,pi)=>'<span style="font-size:15px;line-height:1.6"><i style="width:10px;height:10px;border-radius:50%;background:'+COLORS[pi]+';display:inline-block"></i> '+BEANS[p.id].name+' '+Math.round(p.ratio/total*100)+'%</span>').join('　');
-    return '<div class="suggest"><div class="suggest-head"><div><span class="badge">案 '+(rank+1)+'</span> <b style="margin-left:6px">'+label+'</b> <span class="suggest-emojis" aria-label="味のイメージ">'+emojisForParts(r.parts).join('')+'</span></div><div class="match">'+r.match+'<small>% 一致</small></div></div><div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><div>'+radarSVG(r.vals,168,{fill:'rgba(183,121,63,0.5)',stroke:chartAccent(),labelSize:14,labelOff:24,pad:36})+'</div><div style="flex:1;min-width:180px"><div class="comp-bar">'+bar+'</div><div>'+comp+'</div><p style="font-size:15px;line-height:1.65;color:var(--muted);margin:8px 0">'+r.parts.map(p=>BEANS[p.id].note).join(' ')+'</p><p class="suggest-roast">おすすめの煎り：'+roast.label+' <span>— '+roast.reason+'</span></p><div>'+r.parts.map(p=>'<div class="suggest-buy-row"><span class="bean-label">'+BEANS[p.id].short+'の豆を買う</span><span class="buy-links">'+buyLinksHTML(BEANS[p.id].name)+'</span></div>').join('')+'</div></div></div></div>';
+    return '<div class="suggest"><div class="suggest-head"><div><span class="badge">案 '+(rank+1)+'</span> <b style="margin-left:6px">'+label+'</b> <span class="suggest-emojis" aria-label="味のイメージ">'+emojisForParts(r.parts).join('')+'</span></div><div class="match">'+r.match+'<small>% 一致</small></div></div><div class="suggest-chart">'+radarSVG(r.vals,320,{fill:'rgba(183,121,63,0.5)',labelSize:18,labelOff:30,pad:48})+'</div><div><div class="comp-bar">'+bar+'</div><div class="comp-list">'+comp+'</div><p style="font-size:15px;line-height:1.65;color:var(--muted);margin:8px 0">'+r.parts.map(p=>BEANS[p.id].note).join(' ')+'</p><p class="suggest-roast">おすすめの煎り：'+roast.label+' <span>— '+roast.reason+'</span></p><div>'+r.parts.map(p=>'<div class="suggest-buy-row"><span class="bean-label">'+BEANS[p.id].short+'の豆を買う</span><span class="buy-links">'+buyLinksHTML(BEANS[p.id].name, roast.label)+'</span></div>').join('')+'</div></div></div>';
   }).join('');
 }
 function setMode(m){
@@ -1690,29 +1781,35 @@ function restoreFromHash(){
 var _isSharedBlend = restoreFromHash();
 renderAll();
 renderTarget();
+renderDailyBlend();
 renderSavedBlends();
 if(_isSharedBlend) showSharedBanner();
 refreshSharePreview();
 /* Webフォント読み込み後にカードを描き直し、プレビューの文字を正しい書体にする */
 if(document.fonts && document.fonts.ready){ document.fonts.ready.then(function(){ refreshSharePreview(); }); }
 
-/* ブレンド画面のチャート追従（sticky）のコンパクト化：
+/* チャート追従（sticky）のコンパクト化：ブレンド／逆引き共通。
    チャート上端のセンチネルが画面上端より上へ出たら「追従中」とみなし、
    ステージに .is-stuck を付けてチャートを少し小さく表示する。
-   追従そのものは CSS の position:sticky（.chart-zone 内のみ）が担い、
+   追従そのものは CSS の position:sticky（各 .chart-zone 内のみ）が担い、
    ここは見た目の切り替えだけを行う。 */
-(function initStickyChart(){
-  var stage=document.getElementById('mainRadar');
-  var sentinel=document.getElementById('stickySentinel');
-  if(!stage || !sentinel || !window.IntersectionObserver) return;
-  try{
-    var io=new IntersectionObserver(function(entries){
-      entries.forEach(function(en){
-        stage.classList.toggle('is-stuck', !en.isIntersecting && en.boundingClientRect.top<0);
-      });
-    },{threshold:0});
-    io.observe(sentinel);
-  }catch(e){}
+(function initStickyCharts(){
+  if(!window.IntersectionObserver) return;
+  function watch(stageId, sentinelId){
+    var stage=document.getElementById(stageId);
+    var sentinel=document.getElementById(sentinelId);
+    if(!stage || !sentinel) return;
+    try{
+      var io=new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          stage.classList.toggle('is-stuck', !en.isIntersecting && en.boundingClientRect.top<0);
+        });
+      },{threshold:0});
+      io.observe(sentinel);
+    }catch(e){}
+  }
+  watch('mainRadar','stickySentinel');
+  watch('targetRadar','stickySentinelReverse');
 })();
 
 /* === WidowFit：孤立行の自動フォントサイズ調整 ===
@@ -1739,6 +1836,7 @@ var WIDOW_SELECTOR = [
   '.bean-name','.bean-origin','.bean-note','.bean-status',
   '.saved-name','.saved-meta','.buy-bean','.temp-label',
   '.suggest-head b','.shared-banner > span',
+  '.target-praise','.target-pairing','.suggest-roast','.comp-list','.bean-label','.daily-meta','.daily-comment',
   'button'
 ].join(',');
 var _widowFitting = false;
