@@ -222,7 +222,6 @@ th:first-child,td:first-child{text-align:left}
 #modeReverse .preset-row button{font-size:17px}
 @media(max-width:860px){
   .target-card{padding:20px 10px}
-  #targetRadar{margin-left:-7px;margin-right:-7px;width:calc(100% + 14px)}
 }
 /* === スマホで文字色が青／紺になる問題への一括対策 ===
    iOS Safari等のモバイルブラウザは、a / button / select など対話要素に
@@ -390,7 +389,10 @@ a.buy-btn:hover,a.buy-btn:visited:hover{background:var(--accent2);border-color:v
    2) チャートの追従（sticky）は両モードとも使わない。
    3) 逆引きスライダーをブレンド側（配合・焙煎度・温度）と同じ
       太いピル型トラック＋大きな白いつまみに統一する。 */
-#targetRadar{background:var(--surface2);border:1px solid var(--line);border-radius:16px;padding:12px 4px 10px;margin:8px 0 6px;width:100%}
+/* ステージ（面・枠・余白）はブレンド側と同様、チャート＋値段を包む
+   .radar-sticky（#targetSticky）が持つ。#targetRadar 自体はSVGの置き場に専念し、
+   値段（#targetPrice）は枠の中、チャートの真下に置く。 */
+#targetRadar{width:100%}
 #targetRadar svg{margin:0 auto;transition:max-width .25s ease}
 /* 逆引きのチャートも追従させない（両モード共通） */
 #targetSliders input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:20px;border-radius:999px;outline:none;cursor:pointer;padding:0;border:none;background:var(--line);touch-action:none}
@@ -439,7 +441,7 @@ a.buy-btn:hover,a.buy-btn:visited:hover{background:var(--accent2);border-color:v
 /* 逆引きの目標チャートは指で操作するため、スマホではステージの余白を
    詰めて画面幅いっぱいに近く表示する */
 @media(max-width:860px){
-  #targetRadar{padding:12px 0 10px}
+  #targetSticky{padding:12px 0 10px}
 }
 </style>
 </head>
@@ -583,8 +585,10 @@ a.buy-btn:hover,a.buy-btn:visited:hover{background:var(--accent2);border-color:v
         <h2>理想の味を描く</h2>
         <p class="sub">レーダーの頂点をドラッグするか、下のスライダーで調整してください。</p>
         <div class="chart-zone">
-        <div class="radar-wrap" id="targetRadar"></div>
-        <div class="blend-price" id="targetPrice" aria-live="polite"></div>
+        <div class="radar-sticky" id="targetSticky">
+          <div class="radar-wrap" id="targetRadar"></div>
+          <div class="blend-price" id="targetPrice" aria-live="polite"></div>
+        </div>
         <p class="drag-hint">頂点の丸をドラッグできます</p>
         <div id="targetSliders" class="sliders"></div>
         <div class="preset-row" style="margin-top:14px">
