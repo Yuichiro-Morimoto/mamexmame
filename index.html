@@ -178,9 +178,9 @@ button{min-height:48px}
 .legend i{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:5px}
 .radar-wrap{display:flex;justify-content:center;padding:0;width:100%}
 #mainRadar{padding-top:0;margin-top:0}
-#mainRadar svg{width:100%;max-width:560px;height:auto;display:block;margin:-14px 0}
+#mainRadar svg{width:100%;max-width:640px;height:auto;display:block;margin:-14px 0}
 #targetRadar{width:100%}
-#targetRadar svg{width:100%;max-width:840px;height:auto;display:block;margin:-10px 0}
+#targetRadar svg{width:100%;max-width:640px;height:auto;display:block;margin:-14px 0}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
 @media(max-width:520px){.stats{grid-template-columns:repeat(2,1fr)}}
 .stat{background:var(--surface2);border-radius:12px;padding:12px 14px}
@@ -218,16 +218,22 @@ th:first-child,td:first-child{text-align:left}
 .drag-hint{text-align:center;font-size:14px;color:var(--muted);margin:2px 0 8px}
 .split-box{border:1.5px solid var(--accent2);border-radius:16px;padding:14px 16px;margin-bottom:4px;background:var(--surface)}
 .split-head{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:16px;font-weight:700;flex-wrap:wrap}
-.split-ratio{font-family:"Shippori Mincho",serif;font-size:28px;font-weight:800;white-space:nowrap;color:var(--ink)}
+/* 比率の数字はバー（スライダー）の帯の中に左右1つずつ表示する。
+   帯の2色（濃茶／中茶）どちらでも読めるよう、クリーム色＋影付きにする。 */
+.split-bar-wrap{position:relative;margin:10px 0 4px}
+.split-bar-wrap input[type=range].split-slider{margin:0}
+.split-bar-num{position:absolute;top:50%;transform:translateY(-50%);font-family:"Shippori Mincho",serif;font-size:14px;font-weight:800;line-height:1;color:#fff6e9;-webkit-text-fill-color:#fff6e9;text-shadow:0 1px 3px rgba(30,16,6,.55);pointer-events:none}
+.split-bar-num-l{left:12px}
+.split-bar-num-r{right:12px}
 .split-side{display:inline-flex;align-items:center;gap:6px;min-width:0}
-.split-select{-webkit-appearance:none;appearance:none;background-color:transparent;border:1px solid transparent;border-radius:8px;color:var(--split-ink);-webkit-text-fill-color:var(--split-ink);opacity:1;font-weight:900;font-size:24px;line-height:1.3;padding:5px 26px 5px 4px;margin:0;min-height:48px;max-width:11em;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%237a675a' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 4px center;background-size:12px 7px}
+.split-select{-webkit-appearance:none;appearance:none;background-color:transparent;border:1px solid transparent;border-radius:8px;color:var(--split-ink);-webkit-text-fill-color:var(--split-ink);opacity:1;font-weight:900;font-size:21px;line-height:1.3;padding:5px 26px 5px 4px;margin:0;min-height:48px;max-width:11em;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%237a675a' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 4px center;background-size:12px 7px}
 .split-side .split-select{color:var(--split-ink);-webkit-text-fill-color:var(--split-ink)}
 .split-side{color:var(--split-ink)}
 .split-dot{font-size:15px;line-height:1;flex:none}
 @media (prefers-color-scheme: dark){
   .split-select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23fff6e9' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
 }
-@media(max-width:520px){.split-select{font-size:22px}.split-ratio{font-size:25px}}
+@media(max-width:520px){.split-select{font-size:20px}}
 .split-select:hover{border-color:var(--line);background-color:var(--surface)}
 .split-select:focus-visible{outline:2px solid var(--accent2);outline-offset:1px}
 .split-select option{color:#2a1e16;background:#fff;font-weight:700}
@@ -261,9 +267,9 @@ th:first-child,td:first-child{text-align:left}
 .buy-note{font-size:14px;color:var(--muted);margin:10px 0 0;line-height:1.6}
 .temp-box{border:1px solid var(--line);border-radius:16px;padding:14px 16px 12px;margin:8px 0 2px;background:var(--surface2)}
 .temp-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.temp-label{font-weight:900;font-size:19px;line-height:1.4}
-.temp-value{font-family:"Shippori Mincho",serif;font-size:30px;font-weight:800;line-height:1.2;white-space:nowrap}
-.temp-effect{margin:4px 0 0;font-size:16px;line-height:1.6;color:var(--muted);text-align:center}
+.temp-label{font-weight:900;font-size:17px;line-height:1.4}
+.temp-value{font-family:"Shippori Mincho",serif;font-size:26px;font-weight:800;line-height:1.2;white-space:nowrap}
+.temp-effect{margin:4px 0 0;font-size:15px;line-height:1.6;color:var(--muted);text-align:center}
 .temp-box input[type=range].temp-slider{-webkit-appearance:none;appearance:none;width:100%;height:20px;border-radius:999px;outline:none;cursor:pointer;margin:10px 0 2px;padding:0;border:none;background:var(--line);touch-action:none}
 .temp-box input[type=range].temp-slider::-webkit-slider-runnable-track{height:20px;border-radius:999px;background:transparent}
 .temp-box input[type=range].temp-slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:32px;height:32px;border-radius:50%;background:#fff;border:3px solid #2a1e16;box-shadow:0 2px 8px rgba(0,0,0,.35);margin-top:-6px;cursor:grab}
@@ -273,7 +279,7 @@ th:first-child,td:first-child{text-align:left}
 .temp-box input[type=range].temp-slider:active::-moz-range-thumb{cursor:grabbing}
 .roast-box{border:1px solid var(--line);border-radius:16px;padding:14px 16px 12px;margin:0 0 10px;background:var(--surface2)}
 .roast-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.roast-value{font-family:"Shippori Mincho",serif;font-size:30px;font-weight:800;line-height:1.2;white-space:nowrap}
+.roast-value{font-family:"Shippori Mincho",serif;font-size:26px;font-weight:800;line-height:1.2;white-space:nowrap}
 .roast-box input[type=range].roast-slider{-webkit-appearance:none;appearance:none;width:100%;height:20px;border-radius:999px;outline:none;cursor:pointer;margin:10px 0 2px;padding:0;border:none;background:var(--line);touch-action:none}
 .roast-box input[type=range].roast-slider::-webkit-slider-runnable-track{height:20px;border-radius:999px;background:transparent}
 .roast-box input[type=range].roast-slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:32px;height:32px;border-radius:50%;background:#fff;border:3px solid #2a1e16;box-shadow:0 2px 8px rgba(0,0,0,.35);margin-top:-6px;cursor:grab}
@@ -362,12 +368,14 @@ select option:disabled{color:#b8a696;-webkit-text-fill-color:#b8a696}
 .saved-actions button{border:1px solid var(--line);background:var(--surface);color:var(--ink);-webkit-text-fill-color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer;font-weight:700;min-height:44px;font-size:15px}
 .saved-actions button.danger{color:#b03a2e;-webkit-text-fill-color:#b03a2e}
 .saved-empty{font-size:15px;color:var(--muted);line-height:1.6;margin:12px 0 0}
-.axis-help{margin:4px 0 12px}
-.axis-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-.axis-chips button{border:1px solid var(--line);background:var(--surface);color:var(--ink);-webkit-text-fill-color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer;font-weight:700;min-height:44px;font-size:15px}
-.axis-chips button.active{border-color:var(--accent);background:var(--accent-light);color:var(--accent);-webkit-text-fill-color:var(--accent)}
-.axis-desc{text-align:center;font-size:15px;line-height:1.65;color:var(--muted);-webkit-text-fill-color:var(--muted);margin:8px 0 0;min-height:1.65em}
-.axis-desc b{color:var(--accent);-webkit-text-fill-color:var(--accent)}
+/* 軸の説明はチャート上部に1行で出す（値段表示 .blend-price／.bp-amount と同じ形式・トーン）。
+   タップ前は空で高さを持たず、軸名タップでその軸の説明が入る。 */
+.axis-top-desc{margin:0 0 2px;min-height:0;max-width:100%}
+.axis-top-desc:empty{margin:0}
+/* 値段表示の .bp-amount は nowrap が本体。説明側は詳細度を上げて確実に折り返しを有効化し、
+   文字を少し小さく（16px→14px）、最大2行で収める（横はみ出し禁止）。 */
+.blend-price.axis-top-desc .bp-amount{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;white-space:normal;overflow-wrap:anywhere;font-size:14px;line-height:1.55}
+.axis-top-desc .bp-amount b{color:var(--accent);-webkit-text-fill-color:var(--accent);font-weight:900}
 .word-box{border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:14px;background:var(--surface2)}
 .word-box h3{font-size:16px;margin:0 0 4px}
 .word-box p{font-size:14px;color:var(--muted);margin:0 0 10px;line-height:1.6}
@@ -377,7 +385,7 @@ select option:disabled{color:#b8a696;-webkit-text-fill-color:#b8a696}
 .format-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
 .format-row button{border:1px solid var(--line);background:var(--surface);color:var(--ink);-webkit-text-fill-color:var(--ink);border-radius:999px;padding:9px 15px;cursor:pointer;font-weight:700;min-height:48px;font-size:15px}
 .format-row button.active{border-color:var(--accent);background:var(--accent-light);color:var(--accent);-webkit-text-fill-color:var(--accent)}
-.temp-hint{text-align:center;font-size:14px;font-weight:700;color:var(--accent);-webkit-text-fill-color:var(--accent);margin:6px 0 0;line-height:1.5}
+.temp-hint{text-align:center;font-size:13px;font-weight:700;color:var(--accent);-webkit-text-fill-color:var(--accent);margin:6px 0 0;line-height:1.5}
 svg text.axis-label{cursor:pointer;text-decoration:underline dotted}
 /* === 横はみ出し・画面幅対策（最終上書きブロック） ===
    第2弾の要素（保存リスト／シェアプレビュー／逆引きの大型チャート等）追加後に
@@ -433,7 +441,7 @@ img,svg,canvas,video{max-width:100%}
 /* 1) チャートを「結果のステージ」に：上下の余白と面で区切り、主役にする。
    ステージ（面・枠・余白）はチャート＋値段を包む .radar-sticky が持ち、
    #mainRadar はSVGの置き場に専念する。 */
-.radar-sticky{background:var(--surface2);border:1px solid var(--line);border-radius:16px;padding:12px 4px 10px;margin:8px 0 6px}
+.radar-sticky{position:static;background:var(--surface2);border:1px solid var(--line);border-radius:16px;padding:12px 4px 10px;margin:8px 0 6px}
 #mainRadar svg{margin:0 auto;transition:max-width .25s ease}
 /* 購入ボタン＝塗り（主要）／シェアボタン＝輪郭（副次）で強弱を分ける */
 a.buy-btn,a.buy-btn:link,a.buy-btn:visited{background:var(--accent);border-color:var(--accent);color:#fff;-webkit-text-fill-color:#fff}
@@ -461,13 +469,12 @@ a.buy-btn:hover,a.buy-btn:visited:hover{background:var(--accent2);border-color:v
   svg text.axis-label{fill:#fff6e9;font-weight:900;paint-order:stroke;stroke:#171210;stroke-width:4.5px;stroke-linejoin:round}
 }
 /* 文字階梯の是正：操作に関わる文字を最小段階（注記14px）に落とさない */
-.roast-scale{font-size:14px}
+.roast-scale{font-size:13px}
 .bean-status{font-size:16px}
 /* 4) チャートの追従（sticky）は両モードとも行わない（通常の流れ）。 */
 .chart-zone{min-width:0}
 /* チャートの追従（sticky）は両モードとも廃止し、通常の流れで表示する。
    .radar-sticky は「チャート＋値段を包むステージ」の器としてのみ使う。 */
-.chart-zone .axis-help{margin:12px 0 2px}
 /* === 逆引きモードのUI統一（ブレンドモードと同仕様） ===
    1) チャートを面で区切る「ステージ」化し、上下の余白もブレンド側と揃える。
    2) チャートの追従（sticky）は両モードとも使わない。
@@ -491,9 +498,8 @@ a.buy-btn:hover,a.buy-btn:visited:hover{background:var(--accent2);border-color:v
 /* 提案カードのレーダーはカード幅いっぱいに近い大きさで表示する */
 .suggest-chart{display:flex;justify-content:center;margin:8px 0 4px}
 .suggest-chart svg{width:100%;max-width:360px;height:auto;display:block}
-/* 説明チップス／見出しは「タップできる」と分かるよう点線の下線を付ける
+/* 逆引きスライダーの見出しは「タップできる」と分かるよう点線の下線を付ける
    （チャートの軸ラベルの下線と揃える） */
-.axis-chips button{text-decoration:underline dotted;text-underline-offset:3px}
 #modeReverse .slider-row label b{text-decoration:underline dotted;text-underline-offset:3px}
 /* 今日のおすすめブレンド */
 .daily-main{display:flex;justify-content:space-between;align-items:center;gap:12px 16px;flex-wrap:wrap}
@@ -552,6 +558,19 @@ a.buy-btn:hover,a.buy-btn:visited:hover{background:var(--accent2);border-color:v
 .wantapp-btn[disabled]:active{transform:none}
 .wantapp-count{margin:14px 0 0;font-size:17px;font-weight:900;line-height:1.6;color:var(--accent);-webkit-text-fill-color:var(--accent)}
 .wantapp-thanks{margin:6px 0 0;font-size:16px;line-height:1.65}
+/* === ブレンドの豆プルダウンを横1行に並べる ===
+   見出し行は折り返さず、各プルダウンが均等に縮んでスマホ幅でも1行に収まるようにする。
+   プルダウン自体の高さ（48px）は維持し、タップ領域は変えない。 */
+.split-head{flex-wrap:nowrap}
+.split-head .split-side{flex:1 1 0;min-width:0}
+.split-head .split-side:last-child{justify-content:flex-end}
+.split-head .split-select{flex:1 1 auto;width:100%;min-width:0}
+@media(max-width:520px){
+  .split-head{gap:6px}
+  .split-head .split-side{gap:4px}
+  .split-head .split-select{font-size:17px;padding:8px 24px 8px 10px}
+  .split-head .split-dot{font-size:12px}
+}
 </style>
 </head>
 <body>
@@ -583,6 +602,7 @@ a.buy-btn:hover,a.buy-btn:visited:hover{background:var(--accent2);border-color:v
 
           <div class="chart-zone">
           <div class="radar-sticky" id="radarSticky">
+            <p class="blend-price axis-top-desc" id="axisDescBlend" aria-live="polite"></p>
             <div class="radar-wrap" id="mainRadar"></div>
             <div class="blend-price" id="blendPrice" aria-live="polite"></div>
           </div>
@@ -601,8 +621,6 @@ a.buy-btn:hover,a.buy-btn:visited:hover{background:var(--accent2);border-color:v
             <p class="temp-effect" data-temp-effect>お湯 90℃ — 基準の温度で、豆本来のバランスに仕上がります</p>
             <p class="temp-hint">迷ったら90℃でOKです</p>
           </div>
-
-          <p class="note" style="text-align:center;margin:10px 0 0">数値は一般的なカッピング評価をもとにした目安です。焙煎度・ロットで変わります。</p>
           </div><!-- /chart-zone -->
 
           <div class="flavor-box">
@@ -610,6 +628,8 @@ a.buy-btn:hover,a.buy-btn:visited:hover{background:var(--accent2);border-color:v
             <p id="flavorDesc"></p>
             <p id="flavorPair" style="font-size:15px"></p>
           </div>
+
+          <p class="note" style="text-align:center;margin:16px 0 0">数値は一般的なカッピング評価をもとにした目安です。焙煎度・ロットで変わります。</p>
 
           <div class="buy-box" id="buyBox"></div>
 
@@ -653,12 +673,6 @@ a.buy-btn:hover,a.buy-btn:visited:hover{background:var(--accent2);border-color:v
         <p class="sub">タップでその銘柄を選んでシミュレート（最大2種）。もう一度タップで外れます。</p>
         <div id="beanGrid" class="bean-grid"></div>
         <p class="note">価格帯は、1杯＝豆10gで計算した豆代の目安です。実際の価格は店やロットで変わります。</p>
-        <div class="axis-help" id="axisHelpMain" style="margin:14px 0 0">
-          <div class="axis-chips" role="group" aria-label="軸の説明">
-            <button type="button" onclick="showAxisDesc('苦味','Main',this)">苦味</button><button type="button" onclick="showAxisDesc('酸味','Main',this)">酸味</button><button type="button" onclick="showAxisDesc('甘み','Main',this)">甘み</button><button type="button" onclick="showAxisDesc('コク','Main',this)">コク</button><button type="button" onclick="showAxisDesc('香り','Main',this)">香り</button><button type="button" onclick="showAxisDesc('すっきり','Main',this)">すっきり</button>
-          </div>
-          <p class="axis-desc" id="axisDescMain">味の軸の名前をタップすると、一言説明が出ます。</p>
-        </div>
       </div>
     </div>
 
@@ -695,6 +709,7 @@ a.buy-btn:hover,a.buy-btn:visited:hover{background:var(--accent2);border-color:v
         <p class="sub">レーダーの頂点をドラッグするか、下のスライダーで調整してください。</p>
         <div class="chart-zone">
         <div class="radar-sticky" id="targetSticky">
+          <p class="blend-price axis-top-desc" id="axisDescReverse" aria-live="polite"></p>
           <div class="radar-wrap" id="targetRadar"></div>
           <div class="blend-price" id="targetPrice" aria-live="polite"></div>
         </div>
@@ -706,7 +721,6 @@ a.buy-btn:hover,a.buy-btn:visited:hover{background:var(--accent2);border-color:v
           <button onclick="setTarget([2,3,5,3.5,4,4])">甘くまろやか</button>
           <button onclick="setTarget([3,3,3,3,3,3])">ど真ん中バランス</button>
         </div>
-        <p class="note" style="text-align:center;margin:10px 0 0">数値は一般的なカッピング評価をもとにした目安です。焙煎度・ロットで変わります。</p>
         </div><!-- /chart-zone -->
       </div>
       <div class="card">
@@ -803,22 +817,20 @@ a.buy-btn:hover,a.buy-btn:visited:hover{background:var(--accent2);border-color:v
 const FEEDBACK_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSfMb73gEs-u_8bm94ff_rUFspYhqDBKp5HYGY4SNlKV0mR_BQ/viewform";
 const AXES = ["苦味","酸味","甘み","コク","香り","すっきり"];
 const AXIS_DESCS = {
-  "苦味":"ローストの香ばしさやチョコのようなほろ苦さ。高いほど大人の味になります。",
-  "酸味":"柑橘やベリーのような明るさ。高いほど爽やかでフルーティに感じます。",
-  "甘み":"砂糖の甘さではなく、豆本来のまろやかな甘さ。高いほどやさしい口当たりです。",
-  "コク":"味の厚みやボディ感。高いほどどっしり満足感があり、低いほど軽やかです。",
-  "香り":"淹れたときに広がる香りの豊かさ。高いほど華やかで印象に残ります。",
-  "すっきり":"後味のキレやクリーンさ。高いほど後味が軽く、毎日飲みやすくなります。"
+  "苦味":"チョコのようなほろ苦さ。高いほど大人の味。",
+  "酸味":"柑橘のような明るさ。高いほど爽やか。",
+  "甘み":"豆本来のまろやかな甘さ。高いほどやさしい。",
+  "コク":"味の厚み。高いほどどっしり、低いほど軽やか。",
+  "香り":"淹れたとき広がる香り。高いほど華やか。",
+  "すっきり":"後味のキレ。高いほど軽く、飲みやすい。"
 };
 function showAxisDesc(axis, suffix, btn){
   const desc = AXIS_DESCS[axis]; if(!desc) return;
-  /* 説明チップスと説明文は銘柄ライブラリの下の1箇所（axisHelpMain）だけに置く。
-     チャートの軸ラベルや逆引きスライダーの見出しから呼ばれた場合も、
-     表示先はそこの説明文に統一する。 */
-  const el=document.getElementById('axisDescMain');
-  if(el) el.innerHTML='<b>'+escapeHtml(axis)+'：</b>'+escapeHtml(desc);
-  const help=document.getElementById('axisHelpMain');
-  if(help) help.querySelectorAll('.axis-chips button').forEach(function(b){ b.classList.toggle('active', b.textContent.trim()===axis); });
+  /* 軸の説明は、そのモードのチャート上部に1行で出す（値段表示と同じ
+     .blend-price／.bp-amount の形式・トーン）。表示先は suffix で振り分ける：
+     逆引き（Reverse）は逆引きチャートの上部、それ以外はブレンドチャートの上部。 */
+  const el=document.getElementById(suffix==='Reverse' ? 'axisDescReverse' : 'axisDescBlend');
+  if(el) el.innerHTML='<span class="bp-amount"><b>'+escapeHtml(axis)+'</b>：'+escapeHtml(desc)+'</span>';
 }
 function attachAxisLabels(scopeEl, suffix){
   if(!scopeEl) return;
@@ -1115,10 +1127,9 @@ function buyLinksHTML(beanName, roastWord){
   return '<a class="buy-btn" href="'+shopURL('amazon',beanName,roastWord)+'" target="_blank" rel="sponsored noopener">Amazonで探す</a><a class="buy-btn" href="'+shopURL('rakuten',beanName,roastWord)+'" target="_blank" rel="sponsored noopener">楽天で探す</a>';
 }
 function renderBuy(){
-  const total=blend.reduce((a,b)=>a+b.ratio,0)||1;
   const rows=blend.map(s=>{
     const b=BEANS[s.id];
-    return '<div class="buy-row"><div class="buy-bean"><b>'+b.name+'</b><span>'+Math.round(s.ratio/total*100)+'%</span><span>'+priceText(s.id)+'</span></div><div class="buy-links">'+buyLinksHTML(b.name, ROAST_NAMES[roastLevel])+'</div></div>';
+    return '<div class="buy-row"><div class="buy-bean"><b>'+b.name+'</b><span>'+priceText(s.id)+'</span></div><div class="buy-links">'+buyLinksHTML(b.name, ROAST_NAMES[roastLevel])+'</div></div>';
   }).join('');
   document.getElementById('buyBox').innerHTML='<h3>このブレンドの豆を買う</h3>'+rows+'<p class="buy-note">価格帯は、1杯＝豆10gで計算した豆代の目安です。実際の価格は店やロットで変わります。</p><p class="buy-note">※ Amazon・楽天へのリンクはアフィリエイトリンクです。価格・在庫はリンク先でご確認ください。</p>';
 }
@@ -1387,7 +1398,9 @@ function onSplitInput(v, el){
     el.value=pct;
     el.style.background='linear-gradient(to right, '+COLORS[0]+' 0%, '+COLORS[0]+' '+pct+'%, '+COLORS[1]+' '+pct+'%, '+COLORS[1]+' 100%)';
   }
-  const rr=document.querySelector('[data-split-ratio]'); if(rr) rr.textContent=fmtRatioPairText();
+  const rp=ratioPair();
+  const r1=document.querySelector('[data-split-ratio-1]'); if(r1) r1.textContent=rp[0];
+  const r2=document.querySelector('[data-split-ratio-2]'); if(r2) r2.textContent=rp[1];
   renderResult();
 }
 function onSplitChange(v, el){
@@ -1433,14 +1446,14 @@ function renderSlots(){
   }
   if(blend.length===2){
     const pct1=blendPct();
-    html+='<div class="split-box"><div class="split-head"><span class="split-side"><span class="split-dot" aria-hidden="true" style="color:'+COLORS[0]+'">●</span><select class="split-select" onchange="setSplitBean(0,this.value)" aria-label="1つ目の銘柄を選ぶ">'+beanOptions(blend[0].id,blend[1].id)+'</select></span><span class="split-ratio" data-split-ratio>'+fmtRatioPairText()+'</span><span class="split-side"><select class="split-select" onchange="setSplitBean(1,this.value)" aria-label="2つ目の銘柄を選ぶ">'+beanOptions(blend[1].id,blend[0].id)+'</select><span class="split-dot" aria-hidden="true" style="color:'+COLORS[1]+'">●</span></span></div><input class="split-slider" type="range" min="10" max="90" step="10" value="'+pct1+'" oninput="onSplitInput(this.value,this)" onchange="onSplitChange(this.value,this)" aria-label="配合バランス" style="background:linear-gradient(to right, '+COLORS[0]+' 0%, '+COLORS[0]+' '+pct1+'%, '+COLORS[1]+' '+pct1+'%, '+COLORS[1]+' 100%)"><p class="note" style="margin:2px 0 0;text-align:center">銘柄名のプルダウンで切り替えられます。スライダー1本で配分が決まります。</p></div>';
+    html+='<div class="split-box"><div class="split-head"><span class="split-side"><span class="split-dot" aria-hidden="true" style="color:'+COLORS[0]+'">●</span><select class="split-select" onchange="setSplitBean(0,this.value)" aria-label="1つ目の銘柄を選ぶ">'+beanOptions(blend[0].id,blend[1].id)+'</select></span><span class="split-side"><select class="split-select" onchange="setSplitBean(1,this.value)" aria-label="2つ目の銘柄を選ぶ">'+beanOptions(blend[1].id,blend[0].id)+'</select><span class="split-dot" aria-hidden="true" style="color:'+COLORS[1]+'">●</span></span></div><div class="split-bar-wrap"><input class="split-slider" type="range" min="10" max="90" step="10" value="'+pct1+'" oninput="onSplitInput(this.value,this)" onchange="onSplitChange(this.value,this)" aria-label="配合バランス" style="background:linear-gradient(to right, '+COLORS[0]+' 0%, '+COLORS[0]+' '+pct1+'%, '+COLORS[1]+' '+pct1+'%, '+COLORS[1]+' 100%)"><span class="split-bar-num split-bar-num-l" data-split-ratio-1 aria-hidden="true">'+(pct1/10)+'</span><span class="split-bar-num split-bar-num-r" data-split-ratio-2 aria-hidden="true">'+((100-pct1)/10)+'</span></div></div>';
   }
   document.getElementById('slots').innerHTML = html;
 }
 
 function renderResult(){
   const vals=predictedValues();
-  document.getElementById('mainRadar').innerHTML = radarSVG(vals,460,{fill:chartFill(false), stroke:chartInk(), pad:22, rRatio:0.40, labelOff:30});
+  document.getElementById('mainRadar').innerHTML = radarSVG(vals,460,{fill:chartFill(false), stroke:chartInk(), pad:14, rRatio:0.44, labelOff:28});
   attachAxisLabels(document.getElementById('mainRadar'),'Blend');
   renderBlendPrice();
   const f=describeFlavor(vals);
@@ -1471,7 +1484,9 @@ function targetSliderBg(v){
   return 'linear-gradient(to right, #b7793f 0%, #b7793f '+pct+'%, var(--line) '+pct+'%, var(--line) 100%)';
 }
 function renderTarget(){
-  document.getElementById('targetRadar').innerHTML = radarSVG(target,680,{fill:chartFill(false),stroke:chartInk(),draggable:true,large:true,dotFill:chartAccent()});
+  /* チャート本体の寸法はブレンド側と同寸（size 460／pad 14／rRatio 0.44／labelOff 28／labelSize 18／max-width 640px）。
+     large:true は頂点ドットとドラッグ当たり判定（hitR 46）の広さを維持するためだけに残す。 */
+  document.getElementById('targetRadar').innerHTML = radarSVG(target,460,{fill:chartFill(false),stroke:chartInk(),draggable:true,large:true,pad:14,rRatio:0.44,labelOff:28,labelSize:18,dotFill:chartAccent()});
   attachAxisLabels(document.getElementById('targetRadar'),'Reverse');
   document.getElementById('targetSliders').innerHTML = AXES.map((ax,i)=>'<div class="slider-row"><label onclick="showAxisDesc(\''+ax+'\',\'Reverse\',null)" style="cursor:pointer" title="タップで説明"><b>'+ax+'</b></label><input type="range" min="0.5" max="5" step="0.5" value="'+target[i]+'" style="background:'+targetSliderBg(target[i])+'" oninput="updateTarget('+i+',this.value)"><output>'+Math.round(target[i])+'</output></div>').join('');
   attachDrag();
