@@ -543,6 +543,15 @@ a.buy-btn:hover,a.buy-btn:visited:hover{background:var(--accent2);border-color:v
 .faq-item h3{font-size:17px;font-weight:900;line-height:1.55;margin:0 0 6px;color:var(--ink);-webkit-text-fill-color:var(--ink)}
 .faq-item h3::before{content:"Q. ";color:var(--accent);-webkit-text-fill-color:var(--accent)}
 .faq-item p{font-size:16px;line-height:1.85;margin:0 0 12px;color:var(--ink);-webkit-text-fill-color:var(--ink)}
+/* === アプリ化リクエスト（感想フォームの手前に置くワンタップ投票） === */
+.wantapp-card{margin-top:36px;text-align:center;padding:26px 20px 24px}
+.wantapp-card h2{font-family:"Shippori Mincho",serif;font-size:22px;font-weight:800;line-height:1.45;margin:0 0 6px}
+.wantapp-card .sub{margin:0 auto;max-width:520px}
+.wantapp-btn{display:inline-flex;align-items:center;justify-content:center;min-width:240px;margin-top:16px}
+.wantapp-btn[disabled]{background:var(--surface2);border:1px solid var(--line);color:var(--muted);-webkit-text-fill-color:var(--muted);cursor:default}
+.wantapp-btn[disabled]:active{transform:none}
+.wantapp-count{margin:14px 0 0;font-size:17px;font-weight:900;line-height:1.6;color:var(--accent);-webkit-text-fill-color:var(--accent)}
+.wantapp-thanks{margin:6px 0 0;font-size:16px;line-height:1.65}
 </style>
 </head>
 <body>
@@ -767,6 +776,14 @@ a.buy-btn:hover,a.buy-btn:visited:hover{background:var(--accent2);border-color:v
   </section>
 
   <p class="note" style="text-align:center;margin-top:28px">数値は風味の傾向を示す目安です。実際の味は豆の精製・焙煎・挽き方・抽出で変化します。色々な配合で試してみてください。</p>
+
+  <div class="card wantapp-card">
+    <h2>アプリ版があったら使いたい？</h2>
+    <p class="sub">「マメ×マメ」のスマホアプリ版がほしい人は、下のボタンを押して教えてください。希望の数が、アプリ化を考えるいちばんの材料になります。</p>
+    <button type="button" class="btn wantapp-btn" id="wantAppBtn" onclick="requestApp()">📱 アプリ化して欲しい！</button>
+    <p class="wantapp-count hidden" id="wantAppCount" aria-live="polite"></p>
+    <p class="wantapp-thanks hidden" id="wantAppThanks" aria-live="polite">ありがとうございます！希望をしっかり受け取りました。</p>
+  </div>
 
   <div class="feedback-area">
     <a id="feedbackBtn" class="btn" href="#" target="_blank" rel="noopener">感想・要望</a>
@@ -994,6 +1011,81 @@ function loadRanking(){
     }).join('');
     card.classList.remove('hidden');
   }).catch(function(){ /* 取得できなくても通常表示のままにする */ });
+}
+/* === アプリ化リクエスト（ワンタップ投票） ===
+   保存ランキングと同じ集計エンドポイントへ key="want-app" を匿名で POST し、
+   総数は同じエンドポイントの GET（top 一覧）から読み取って表示する。
+   同じ端末では1回だけ押せるよう、押下済みかどうかを localStorage に記録する。
+   送信・取得が失敗しても通常動作には影響させない。 */
+const WANT_APP_COUNT_KEY = "want-app";
+const WANT_APP_LS_KEY = "kohi-want-app-v1";
+let _wantAppCount = null; /* null = 総数未取得 */
+function wantAppAlreadyPressed(){
+  try{ return localStorage.getItem(WANT_APP_LS_KEY)==="1"; }catch(e){ return false; }
+}
+function renderWantApp(){
+  const btn=document.getElementById('wantAppBtn'); if(!btn) return;
+  const countEl=document.getElementById('wantAppCount');
+  const thanksEl=document.getElementById('wantAppThanks');
+  const pressed=wantAppAlreadyPressed();
+  if(pressed){
+    btn.disabled=true;
+    btn.textContent="✓ アプリ化希望を届けました";
+    if(thanksEl) thanksEl.classList.remove('hidden');
+  } else {
+    btn.disabled=false;
+    btn.textContent="📱 アプリ化して欲しい！";
+    if(thanksEl) thanksEl.classList.add('hidden');
+  }
+  if(countEl){
+    if(typeof _wantAppCount==="number" && _wantAppCount>0){
+      countEl.textContent=_wantAppCount+"人がアプリ化を希望しています";
+      countEl.classList.remove('hidden');
+    } else {
+      countEl.textContent="";
+      countEl.classList.add('hidden');
+    }
+  }
+}
+function extractWantAppCount(data){
+  if(!data) return null;
+  if(typeof data[WANT_APP_COUNT_KEY]==="number") return data[WANT_APP_COUNT_KEY];
+  const lists=[data.top, data.all, data.ranking];
+  for(let i=0;i<lists.length;i++){
+    const arr=lists[i];
+    if(!Array.isArray(arr)) continue;
+    for(let j=0;j<arr.length;j++){
+      const row=arr[j];
+      if(row && row.key===WANT_APP_COUNT_KEY){
+        const n=parseInt(row.count,10);
+        return isNaN(n)?null:n;
+      }
+    }
+  }
+  if(data.counts && typeof data.counts[WANT_APP_COUNT_KEY]==="number") return data.counts[WANT_APP_COUNT_KEY];
+  return null;
+}
+function loadWantAppCount(){
+  if(!window.fetch) return;
+  fetch(BLEND_STATS_URL).then(function(res){ return res.json(); }).then(function(data){
+    const n=extractWantAppCount(data);
+    if(typeof n==="number") _wantAppCount=n;
+    renderWantApp();
+  }).catch(function(){ /* 取得できなくても通常表示のままにする */ });
+}
+function requestApp(){
+  if(wantAppAlreadyPressed()) return;
+  try{ localStorage.setItem(WANT_APP_LS_KEY,"1"); }catch(e){}
+  if(typeof _wantAppCount==="number") _wantAppCount+=1;
+  renderWantApp();
+  try{
+    if(!window.fetch) return;
+    const body=new URLSearchParams(); body.set('key', WANT_APP_COUNT_KEY);
+    fetch(BLEND_STATS_URL,{method:'POST',mode:'no-cors',body:body}).then(function(){
+      /* 送信後に総数を取り直し、表示をサーバー側の実数へ寄せる */
+      loadWantAppCount();
+    }).catch(function(){});
+  }catch(e){}
 }
 function applyRankingBlend(idx){
   const item=_rankingItems[idx]; if(!item) return;
@@ -2082,6 +2174,8 @@ renderTarget();
 renderDailyBlend();
 renderSavedBlends();
 loadRanking();
+renderWantApp();
+loadWantAppCount();
 if(_isSharedBlend) showSharedBanner();
 refreshSharePreview();
 /* Webフォント読み込み後にカードを描き直し、プレビューの文字を正しい書体にする */
