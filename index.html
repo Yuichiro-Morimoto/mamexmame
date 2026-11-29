@@ -225,6 +225,10 @@ th:first-child,td:first-child{text-align:left}
 .split-bar-num{position:absolute;top:50%;transform:translateY(-50%);font-family:"Shippori Mincho",serif;font-size:14px;font-weight:800;line-height:1;color:#fff6e9;-webkit-text-fill-color:#fff6e9;text-shadow:0 1px 3px rgba(30,16,6,.55);pointer-events:none}
 .split-bar-num-l{left:12px}
 .split-bar-num-r{right:12px}
+/* 比率スライダー直下の1行：いま最も高い軸と味の絵文字（フレーバーテキストと連動） */
+.split-top-axis{margin:8px 0 0;text-align:center;font-size:16px;line-height:1.5}
+.split-top-axis b{color:var(--accent);-webkit-text-fill-color:var(--accent);font-weight:900}
+.split-top-axis .split-top-emojis{letter-spacing:3px}
 .split-side{display:inline-flex;align-items:center;gap:6px;min-width:0}
 .split-select{-webkit-appearance:none;appearance:none;background-color:transparent;border:1px solid transparent;border-radius:8px;color:var(--split-ink);-webkit-text-fill-color:var(--split-ink);opacity:1;font-weight:900;font-size:21px;line-height:1.3;padding:5px 26px 5px 4px;margin:0;min-height:48px;max-width:11em;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%237a675a' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 4px center;background-size:12px 7px}
 .split-side .split-select{color:var(--split-ink);-webkit-text-fill-color:var(--split-ink)}
@@ -1446,7 +1450,7 @@ function renderSlots(){
   }
   if(blend.length===2){
     const pct1=blendPct();
-    html+='<div class="split-box"><div class="split-head"><span class="split-side"><span class="split-dot" aria-hidden="true" style="color:'+COLORS[0]+'">●</span><select class="split-select" onchange="setSplitBean(0,this.value)" aria-label="1つ目の銘柄を選ぶ">'+beanOptions(blend[0].id,blend[1].id)+'</select></span><span class="split-side"><select class="split-select" onchange="setSplitBean(1,this.value)" aria-label="2つ目の銘柄を選ぶ">'+beanOptions(blend[1].id,blend[0].id)+'</select><span class="split-dot" aria-hidden="true" style="color:'+COLORS[1]+'">●</span></span></div><div class="split-bar-wrap"><input class="split-slider" type="range" min="10" max="90" step="10" value="'+pct1+'" oninput="onSplitInput(this.value,this)" onchange="onSplitChange(this.value,this)" aria-label="配合バランス" style="background:linear-gradient(to right, '+COLORS[0]+' 0%, '+COLORS[0]+' '+pct1+'%, '+COLORS[1]+' '+pct1+'%, '+COLORS[1]+' 100%)"><span class="split-bar-num split-bar-num-l" data-split-ratio-1 aria-hidden="true">'+(pct1/10)+'</span><span class="split-bar-num split-bar-num-r" data-split-ratio-2 aria-hidden="true">'+((100-pct1)/10)+'</span></div></div>';
+    html+='<div class="split-box"><div class="split-head"><span class="split-side"><span class="split-dot" aria-hidden="true" style="color:'+COLORS[0]+'">●</span><select class="split-select" onchange="setSplitBean(0,this.value)" aria-label="1つ目の銘柄を選ぶ">'+beanOptions(blend[0].id,blend[1].id)+'</select></span><span class="split-side"><select class="split-select" onchange="setSplitBean(1,this.value)" aria-label="2つ目の銘柄を選ぶ">'+beanOptions(blend[1].id,blend[0].id)+'</select><span class="split-dot" aria-hidden="true" style="color:'+COLORS[1]+'">●</span></span></div><div class="split-bar-wrap"><input class="split-slider" type="range" min="10" max="90" step="10" value="'+pct1+'" oninput="onSplitInput(this.value,this)" onchange="onSplitChange(this.value,this)" aria-label="配合バランス" style="background:linear-gradient(to right, '+COLORS[0]+' 0%, '+COLORS[0]+' '+pct1+'%, '+COLORS[1]+' '+pct1+'%, '+COLORS[1]+' 100%)"><span class="split-bar-num split-bar-num-l" data-split-ratio-1 aria-hidden="true">'+(pct1/10)+'</span><span class="split-bar-num split-bar-num-r" data-split-ratio-2 aria-hidden="true">'+((100-pct1)/10)+'</span></div><p class="split-top-axis" id="splitTopAxis" aria-live="polite"></p></div>';
   }
   document.getElementById('slots').innerHTML = html;
 }
@@ -1459,6 +1463,13 @@ function renderResult(){
   const f=describeFlavor(vals);
   document.getElementById('flavorTitle').textContent=f.title;
   const emojiEl=document.getElementById('flavorEmojis'); if(emojiEl) emojiEl.textContent=blendEmojis().join('');
+  // 比率スライダー直下の1行：予測値が最も高い軸を挙げる。
+  // 絵文字はフレーバーテキストと同じ blendEmojis() を使い、連動させる。
+  const topEl=document.getElementById('splitTopAxis');
+  if(topEl){
+    const topAxis=AXES[vals.indexOf(Math.max.apply(null,vals))];
+    topEl.innerHTML='「<b>'+topAxis+'</b>」が際立つ味わい <span class="split-top-emojis" aria-hidden="true">'+blendEmojis().join('')+'</span>';
+  }
   const rPair=ratioPair();
   const names=blend.map((s,si)=>BEANS[s.id].short+' '+(blend.length===2?rPair[si]:fmtRatio(s.ratio))).join(' ： ');
   document.getElementById('flavorDesc').textContent='配合 '+names+' → '+f.desc;
