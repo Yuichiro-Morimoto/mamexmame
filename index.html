@@ -1113,16 +1113,36 @@ function applyRankingBlend(idx){
 function dismissSharedBanner(){ const b=document.getElementById('sharedBanner'); if(b) b.classList.add('hidden'); }
 function showSharedBanner(){ const b=document.getElementById('sharedBanner'); if(!b) return; const lbl=document.getElementById('sharedBannerLabel'); if(lbl) lbl.textContent=shareBlendLabel()+" ／ "+ROAST_NAMES[roastLevel]+" ／ "+waterTemp+"℃。"; b.classList.remove('hidden'); }
 
-/* 購入リンクは「銘柄名＋焙煎度の語＋コーヒー豆」の検索URLで統一し、
+/* 購入リンクは「銘柄の検索語＋焙煎度の語＋コーヒー豆 200g」の検索URLで統一し、
    ここでアフィリエイトのトラッキングIDを付与する（全購入リンク共通）。
    焙煎度の語は、ブレンド画面では現在選択中の焙煎度、逆引きの提案では
    各案の「おすすめの煎り」を渡し、検索結果が狙いの煎りに寄るようにする。
+   2026-11-30 ユーザーテスト改善：検索語に産地・グレード（イルガチェフェ、
+   サントス等）と容量 200g を含めて精度を上げた。代表商品への直リンク化は、
+   Amazon.co.jp の商品ページがボット遮断でASINを確実に検証できず、
+   検索結果も生豆・ドリップパックが中心で焙煎豆の代表商品を特定できなかったため見送り。
    Amazon: アソシエイトID tag=newplain01-22
    楽天: hgc識別子経由で pc= に楽天市場検索URLをエンコードして入れる */
 const AMAZON_TAG = "newplain01-22";
 const RAKUTEN_HGC = "298469ee.301638ac.298469ef.c39dde35";
+const BEAN_SEARCH = {
+  "ブルーマウンテン":"ブルーマウンテン",
+  "キリマンジャロ":"キリマンジャロ",
+  "エチオピア":"エチオピア イルガチェフェ",
+  "トラジャ":"トラジャ",
+  "ブラジル":"ブラジル サントス",
+  "コロンビア":"コロンビア スプレモ",
+  "マンデリン":"マンデリン",
+  "グアテマラ":"グアテマラ アンティグア",
+  "ケニア":"ケニア AA",
+  "ハワイ・コナ":"ハワイ コナ",
+  "ゲイシャ":"パナマ ゲイシャ",
+  "デカフェ":"デカフェ",
+  "モカ":"モカ"
+};
 function shopURL(store, beanName, roastWord){
-  const q = encodeURIComponent(beanName + (roastWord ? " " + roastWord : "") + " コーヒー豆");
+  const term = BEAN_SEARCH[beanName] || beanName;
+  const q = encodeURIComponent(term + (roastWord ? " " + roastWord : "") + " コーヒー豆 200g");
   if(store==="amazon") return "https://www.amazon.co.jp/s?k=" + q + "&tag=" + AMAZON_TAG;
   const rakutenTarget = "https://search.rakuten.co.jp/search/mall/" + q + "/";
   return "https://hb.afl.rakuten.co.jp/hgc/" + RAKUTEN_HGC + "/?pc=" + encodeURIComponent(rakutenTarget);
