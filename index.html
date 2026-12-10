@@ -200,6 +200,16 @@ button{min-height:48px}
 .btn.secondary{background:var(--surface);color:var(--ink);-webkit-text-fill-color:var(--ink);border:1px solid var(--line)}
 .btn:active{transform:scale(.98)}
 .preset-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.aroma-chips{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 4px}
+.aroma-chip{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);-webkit-text-fill-color:var(--ink);border-radius:999px;padding:12px 18px;cursor:pointer;font-weight:700;min-height:52px;font-size:17px;line-height:1.3;display:inline-flex;align-items:center;gap:7px;transition:background .15s,border-color .15s}
+.aroma-chip .a-emoji{font-size:20px;line-height:1}
+.aroma-chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);-webkit-text-fill-color:var(--bg);border-color:var(--ink)}
+.aroma-why{font-size:15px;line-height:1.65;font-weight:700;color:var(--accent);-webkit-text-fill-color:var(--accent);margin:8px 0 0}
+.aroma-beanline{font-size:14px;line-height:1.7;color:var(--muted);-webkit-text-fill-color:var(--muted);margin:4px 0 0}
+.aroma-beanline b{color:var(--ink);-webkit-text-fill-color:var(--ink)}
+.tab-short{display:none}
+@media(max-width:560px){.tabs button{font-size:14px;padding:11px 3px;white-space:nowrap}.tab-full{display:none}.tab-short{display:inline}}
+.aroma-clear{border:0;background:transparent;color:var(--muted);-webkit-text-fill-color:var(--muted);cursor:pointer;font-size:14px;font-weight:700;text-decoration:underline;padding:8px 4px;min-height:44px}
 .preset-row button{border:1px solid var(--line);background:var(--surface);color:var(--ink);-webkit-text-fill-color:var(--ink);border-radius:999px;padding:10px 16px;cursor:pointer;font-weight:700;min-height:48px;font-size:16px;line-height:1.4}
 .hidden{display:none!important}
 .note{font-size:14px;color:var(--muted);margin-top:10px;line-height:1.65}
@@ -585,7 +595,8 @@ a.buy-btn:hover,a.buy-btn:visited:hover{background:var(--accent2);border-color:v
 
   <nav class="tabs" aria-label="モード切替">
     <button id="tabBlend" class="active" onclick="setMode('blend')">☕ ブレンドを作る</button>
-    <button id="tabReverse" onclick="setMode('reverse')">🎯 味から逆引きする</button>
+    <button id="tabReverse" onclick="setMode('reverse')">🎯 <span class="tab-full">味から逆引きする</span><span class="tab-short">味から逆引き</span></button>
+    <button id="tabAroma" onclick="setMode('aroma')">🌸 香りで選ぶ</button>
   </nav>
 
   <!-- BLEND MODE -->
@@ -737,6 +748,32 @@ a.buy-btn:hover,a.buy-btn:visited:hover{background:var(--accent2);border-color:v
     </div>
   </section>
 
+  <!-- AROMA MODE -->
+  <section id="modeAroma" class="hidden">
+    <div class="grid2">
+      <div class="card">
+        <h2>好きな香りを選ぶ</h2>
+        <p class="sub">飲みたいコーヒーの「香り」をタップで選んでください（複数OK）。選んだ香りを強く持つ豆から、ブレンド案を提案します。</p>
+        <div class="preset-row" style="margin-top:4px">
+          <button type="button" onclick="setAromaPreset(['フローラル','桃','マスカット'])">🌸 華やかフルーティ</button>
+          <button type="button" onclick="setAromaPreset(['柑橘','ベリー','りんご'])">🍊 爽やかフルーツ</button>
+          <button type="button" onclick="setAromaPreset(['ナッツ','チョコレート','キャラメル'])">🍫 香ばしく甘い</button>
+        </div>
+        <div id="aromaChips" class="aroma-chips" role="group" aria-label="香りの選択肢"></div>
+        <p class="note" id="aromaSelInfo" aria-live="polite" style="margin-top:10px">まだ選ばれていません。気になる香りを1つ以上タップしてみてください。</p>
+        <button type="button" class="aroma-clear" onclick="clearAroma()">選択をすべて外す</button>
+      </div>
+      <div class="card">
+        <div class="suggest-heading">
+          <h2>この香りに合うブレンド案</h2>
+          <p class="sub">選んだ香りの強さをもとに、全銘柄から1〜2種の組み合わせを探索し、香りマッチ順に3案を提案します。</p>
+        </div>
+        <div id="aromaSuggestions"></div>
+        <p class="note">香りマッチは、選んだ香りをそのブレンドがどれだけ強く持つかを示す目安です。香りの感じ方には個人差があります。</p>
+      </div>
+    </div>
+  </section>
+
   <!-- 豆選びガイド（読み物セクション） -->
   <section class="card guide-section" aria-labelledby="guideHeading">
     <h2 id="guideHeading">コーヒー豆選びに迷ったら</h2>
@@ -808,7 +845,7 @@ a.buy-btn:hover,a.buy-btn:visited:hover{background:var(--accent2);border-color:v
   </div>
 
   <footer class="site-footer">
-    <p>©マメ×マメ　made by <a href="https://yuichiro-morimoto.github.io/">Molly</a>　｜　<a href="https://yuichiro-morimoto.github.io/#apps">もりーの他のアプリを見る →</a>｜<a href="https://docs.google.com/forms/d/e/1FAIpQLScdz7cDNRCW41zIPRtqGhed3MM42MuvwXoT00xJ8WqKfRh-RA/viewform?usp=pp_url&entry.445705970=%E5%A5%BD%E3%81%BF%E3%81%A7%E9%80%86%E5%BC%95%E3%81%8D%E3%81%99%E3%82%8B%E3%82%B3%E3%83%BC%E3%83%92%E3%83%BC%E3%83%96%E3%83%AC%E3%83%B3%E3%83%80%E3%83%BC">不具合の報告・ご意見</a></p>
+    <p>©マメ×マメ　made by <a href="https://yuichiro-morimoto.github.io/">Molly</a>　｜　<a href="https://yuichiro-morimoto.github.io/#apps">もりーの他のアプリを見る →</a></p>
   </footer>
 </div>
 
@@ -1831,12 +1868,149 @@ function renderSuggestions(){
     return '<div class="suggest"><div class="suggest-head"><div><span class="badge">案 '+(rank+1)+'</span> <b style="margin-left:6px">'+label+'</b> <span class="suggest-emojis" aria-label="味のイメージ">'+emojisForParts(r.parts).join('')+'</span></div><div class="match">'+r.match+'<small>% 一致</small></div></div><div class="suggest-chart">'+radarSVG(r.vals,320,{fill:chartFill(true),labelSize:18,labelOff:30,pad:48})+'</div><div><div class="comp-bar">'+bar+'</div><div class="comp-list">'+comp+'</div><p class="suggest-cup-price">約¥'+cupPriceForParts(r.parts)+'/杯</p><p style="font-size:15px;line-height:1.65;color:var(--muted);margin:8px 0">'+r.parts.map(p=>BEANS[p.id].note).join(' ')+'</p><p class="suggest-roast">おすすめの煎り：'+roast.label+' <span>— '+roast.reason+'</span></p><div>'+r.parts.map(p=>'<div class="suggest-buy-row"><span class="bean-label">'+BEANS[p.id].short+'の豆を買う</span><span class="suggest-price">'+priceText(p.id)+'</span><span class="buy-links">'+buyLinksHTML(BEANS[p.id].name, roast.label)+'</span></div>').join('')+'</div></div></div>';
   }).join('');
 }
+/* === 香りで選ぶモード ===
+   香りタグは12種。各豆に BEAN_AROMAS（BEANS と同じ並び順の平行配列）で
+   タグごとの強さ 1〜3 を持たせる（無いタグは 0＝その香りは弱い）。
+   ユーザーが選んだタグについて、ブレンド（1〜2種・比率加重）の
+   香りプロファイル合計が高い順に3案を提案する。 */
+const AROMA_TAGS = [
+  {name:"マスカット", emoji:"🍇"},
+  {name:"ベリー", emoji:"🫐"},
+  {name:"柑橘", emoji:"🍊"},
+  {name:"りんご", emoji:"🍎"},
+  {name:"桃", emoji:"🍑"},
+  {name:"フローラル", emoji:"🌸"},
+  {name:"ナッツ", emoji:"🥜"},
+  {name:"チョコレート", emoji:"🍫"},
+  {name:"キャラメル", emoji:"🍮"},
+  {name:"ハーブ", emoji:"🌿"},
+  {name:"スパイス", emoji:"🫚"},
+  {name:"ワインのような", emoji:"🍷"}
+];
+/* BEANS と同じ並び順：ブルマン／キリマン／エチオピア／トラジャ／ブラジル／
+   コロンビア／マンデリン／グアテマラ／ケニア／コナ／ゲイシャ／デカフェ／モカ。
+   根拠は各豆の note・emojis（例：エチオピア「花のような香り」→フローラル3、
+   ケニア「ワインのような」→ワインのような3、ブラジル「ナッツの香ばしさ」→ナッツ3）。 */
+const BEAN_AROMAS = [
+  {"フローラル":2,"ナッツ":1,"キャラメル":1,"りんご":1,"ハーブ":1},
+  {"柑橘":3,"ベリー":1,"チョコレート":1},
+  {"フローラル":3,"桃":2,"柑橘":2,"マスカット":1},
+  {"チョコレート":3,"ナッツ":2,"キャラメル":1,"スパイス":1},
+  {"ナッツ":3,"チョコレート":2,"キャラメル":1},
+  {"りんご":2,"ベリー":2,"キャラメル":2},
+  {"ハーブ":3,"チョコレート":2,"スパイス":1},
+  {"スパイス":3,"チョコレート":2,"柑橘":1},
+  {"ワインのような":3,"ベリー":2,"柑橘":2,"マスカット":1},
+  {"ナッツ":2,"キャラメル":2,"フローラル":1},
+  {"フローラル":3,"桃":3,"マスカット":2,"キャラメル":1},
+  {"チョコレート":2,"ナッツ":1,"キャラメル":1},
+  {"ワインのような":2,"チョコレート":2,"ベリー":2}
+];
+let selectedAromas = [];
+function aromaStrength(beanIdx, tag){ const a=BEAN_AROMAS[beanIdx]; return (a && a[tag]) ? a[tag] : 0; }
+function aromaDots(n){ return "●".repeat(n) + "○".repeat(Math.max(0, 3-n)); }
+function blendAromaProfile(parts){
+  const total=parts.reduce((a,b)=>a+b.ratio,0)||1;
+  const prof={};
+  AROMA_TAGS.forEach(function(t){
+    prof[t.name]=parts.reduce((sum,p)=>sum + aromaStrength(p.id, t.name)*(p.ratio/total), 0);
+  });
+  return prof;
+}
+function aromaCombos(){
+  const sel=selectedAromas;
+  const results=[];
+  function evaluate(parts, vals){
+    const prof=blendAromaProfile(parts);
+    let sum=0, coverage=0;
+    sel.forEach(function(t){ sum+=prof[t]; if(prof[t]>=1.0) coverage++; });
+    const match=Math.max(0, Math.min(100, Math.round(sum/(3*sel.length)*100)));
+    results.push({parts:parts, vals:vals, prof:prof, sum:sum, coverage:coverage, match:match});
+  }
+  BEANS.forEach((b,i)=>{ evaluate([{id:i,ratio:10}], b.values); });
+  for(let i=0;i<BEANS.length;i++) for(let j=i+1;j<BEANS.length;j++){
+    for(let r=1;r<=9;r++){
+      const vals=AXES.map((_,ai)=>(BEANS[i].values[ai]*r+BEANS[j].values[ai]*(10-r))/10);
+      evaluate([{id:i,ratio:r},{id:j,ratio:10-r}], vals);
+    }
+  }
+  results.sort((x,y)=> (y.sum-x.sum) || (y.coverage-x.coverage) || (y.vals[4]-x.vals[4]));
+  const seen=new Set(); const top=[];
+  for(const r of results){ const key=r.parts.map(p=>p.id).sort().join('-'); if(seen.has(key)) continue; seen.add(key); top.push(r); if(top.length>=3) break; }
+  return top;
+}
+/* 選んだ香りがどの豆から来ているかを一言で説明する文を作る。
+   タグごとに、そのブレンド中で最も強く持つ豆を主役として挙げる。 */
+function aromaWhyText(r){
+  const sel=selectedAromas;
+  const bits=sel.map(function(t){
+    let best=null, bestStr=0;
+    r.parts.forEach(function(p){ const s=aromaStrength(p.id, t); if(s>bestStr){ bestStr=s; best=p; } });
+    if(!best || bestStr===0) return t+"は弱め";
+    return t+"は"+BEANS[best.id].short+"（"+aromaDots(bestStr)+"）";
+  });
+  return "選んだ香り："+bits.join("、")+"。";
+}
+function recommendedRoastForAroma(){
+  const bright=["マスカット","ベリー","柑橘","りんご","桃","フローラル","ワインのような"];
+  const deep=["ナッツ","チョコレート","キャラメル","ハーブ","スパイス"];
+  let b=0, d=0;
+  selectedAromas.forEach(function(t){ if(bright.indexOf(t)>=0) b++; if(deep.indexOf(t)>=0) d++; });
+  if(b>d) return {label:"浅煎り〜中浅煎り", reason:"フルーティで華やかな香りは、浅煎りで引き立ちます"};
+  if(d>b) return {label:"中深煎り", reason:"ナッツやチョコの香ばしさは、中深煎りで厚みが出ます"};
+  return {label:"中煎り", reason:"香りのバランスをそのまま楽しめる煎りです"};
+}
+function renderAromaChips(){
+  const wrap=document.getElementById('aromaChips'); if(!wrap) return;
+  wrap.innerHTML=AROMA_TAGS.map(function(t){
+    const on=selectedAromas.indexOf(t.name)>=0;
+    return '<button type="button" class="aroma-chip" aria-pressed="'+on+'" onclick="toggleAroma(\''+t.name+'\')"><span class="a-emoji" aria-hidden="true">'+t.emoji+'</span>'+t.name+'</button>';
+  }).join('');
+  const info=document.getElementById('aromaSelInfo');
+  if(info){
+    if(selectedAromas.length===0) info.textContent="まだ選ばれていません。気になる香りを1つ以上タップしてみてください。";
+    else info.textContent="選択中："+selectedAromas.join("、")+"（"+selectedAromas.length+"件）。ブレンド案を出しています。";
+  }
+}
+function toggleAroma(tag){
+  const i=selectedAromas.indexOf(tag);
+  if(i>=0) selectedAromas.splice(i,1); else selectedAromas.push(tag);
+  renderAroma();
+}
+function setAromaPreset(tags){ selectedAromas=tags.slice(); renderAroma(); }
+function clearAroma(){ selectedAromas=[]; renderAroma(); }
+function renderAroma(){
+  renderAromaChips();
+  const box=document.getElementById('aromaSuggestions'); if(!box) return;
+  if(selectedAromas.length===0){
+    box.innerHTML='<p class="note" style="font-size:15px">香りを選ぶと、ここにブレンド案が出ます。「マスカットのような香りが好き」「チョコっぽい香ばしさがいい」といった感覚で選んで大丈夫です。</p>';
+    return;
+  }
+  const roast=recommendedRoastForAroma();
+  const tops=aromaCombos();
+  box.innerHTML=tops.map((r,rank)=>{
+    const total=r.parts.reduce((a,b)=>a+b.ratio,0);
+    const label=r.parts.map(p=>BEANS[p.id].short+' '+p.ratio).join(' ： ');
+    const bar=r.parts.map((p,pi)=>'<div style="width:'+(p.ratio/total*100)+'%;background:'+COLORS[pi]+'"></div>').join('');
+    const comp=r.parts.map((p,pi)=>'<span style="font-size:15px;line-height:1.6"><i style="width:10px;height:10px;border-radius:50%;background:'+COLORS[pi]+';display:inline-block"></i> '+BEANS[p.id].name+' '+Math.round(p.ratio/total*100)+'%</span>').join('　');
+    const beanLines=r.parts.map(function(p){
+      const tags=AROMA_TAGS.filter(t=>aromaStrength(p.id,t.name)>0)
+        .sort((a,b)=>aromaStrength(p.id,b.name)-aromaStrength(p.id,a.name)).slice(0,3)
+        .map(t=>t.name+" "+aromaDots(aromaStrength(p.id,t.name))).join("／");
+      return '<b>'+BEANS[p.id].short+'</b>：'+tags;
+    }).join('<br>');
+    return '<div class="suggest"><div class="suggest-head"><div><span class="badge">案 '+(rank+1)+'</span> <b style="margin-left:6px">'+label+'</b> <span class="suggest-emojis" aria-label="味のイメージ">'+emojisForParts(r.parts).join('')+'</span></div><div class="match">'+r.match+'<small>% 香りマッチ</small></div></div><p class="aroma-why">'+escapeHtml(aromaWhyText(r))+'</p><div class="suggest-chart">'+radarSVG(r.vals,320,{fill:chartFill(true),labelSize:18,labelOff:30,pad:48})+'</div><div><div class="comp-bar">'+bar+'</div><div class="comp-list">'+comp+'</div><p class="aroma-beanline">'+beanLines+'</p><p class="suggest-cup-price">約¥'+cupPriceForParts(r.parts)+'/杯</p><p style="font-size:15px;line-height:1.65;color:var(--muted);margin:8px 0">'+r.parts.map(p=>BEANS[p.id].note).join(' ')+'</p><p class="suggest-roast">おすすめの煎り：'+roast.label+' <span>— '+roast.reason+'</span></p><div>'+r.parts.map(p=>'<div class="suggest-buy-row"><span class="bean-label">'+BEANS[p.id].short+'の豆を買う</span><span class="suggest-price">'+priceText(p.id)+'</span><span class="buy-links">'+buyLinksHTML(BEANS[p.id].name, roast.label)+'</span></div>').join('')+'</div></div></div>';
+  }).join('');
+}
 function setMode(m){
   document.getElementById('modeBlend').classList.toggle('hidden', m!=='blend');
   document.getElementById('modeReverse').classList.toggle('hidden', m!=='reverse');
+  document.getElementById('modeAroma').classList.toggle('hidden', m!=='aroma');
   document.getElementById('tabBlend').classList.toggle('active', m==='blend');
   document.getElementById('tabReverse').classList.toggle('active', m==='reverse');
+  document.getElementById('tabAroma').classList.toggle('active', m==='aroma');
   if(m==='reverse') renderTarget();
+  if(m==='aroma') renderAroma();
 }
 /* === SNSシェア ===
    シェアURLは公開URL＋ハッシュパラメータ（銘柄・比率・焙煎度・温度）。
