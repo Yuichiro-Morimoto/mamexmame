@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>プライバシーポリシー｜マメ×マメ（好みで逆引きするコーヒーブレンダー）</title>
+<meta name="description" content="マメ×マメ（好みで逆引きするコーヒーブレンダー）におけるデータの取得・保存・外部送信についての説明です。">
+<style>
+:root{--bg:#fdf8f3;--surface:#ffffff;--ink:#2a1e16;--muted:#6e594c;--line:#e9ddd0;--accent:#6f3d1f}
+@media (prefers-color-scheme: dark){:root{--bg:#171210;--surface:#221b17;--ink:#f6ebe0;--muted:#c9b6a6;--line:#3d322a;--accent:#e0aa6a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",system-ui,sans-serif;line-height:1.8;font-size:16px}
+main{max-width:760px;margin:0 auto;padding:32px 18px 56px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px 22px}
+h1{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:26px;line-height:1.4;margin:0 0 6px}
+h2{font-size:18px;margin:28px 0 6px}
+p,li{margin:6px 0}
+ul{padding-left:1.3em}
+a{color:var(--accent)}
+.meta{color:var(--muted);font-size:14px}
+footer{margin-top:28px;text-align:center;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<main>
+<div class="card">
+<h1>プライバシーポリシー</h1>
+<p class="meta">マメ×マメ（好みで逆引きするコーヒーブレンダー）／運営：Molly／最終更新：2026年12月12日</p>
+
+<h2>取得するデータと保存場所</h2>
+<ul>
+<li><strong>マイブレンド</strong>（ブレンド名・銘柄と比率・焙煎度・お湯の温度・保存日時）は、お使いの端末のブラウザ内（localStorage）にのみ保存されます。アカウント登録は不要で、氏名・住所・電話番号などは取得しません。</li>
+<li><strong>「アプリ化して欲しい」ボタンの押下済みフラグ</strong>と、<strong>保存カウントを送信済みの配合キー</strong>も、重複送信を防ぐため端末内（localStorage）にのみ保存されます。</li>
+<li>マイク・カメラ・位置情報は使用しません。アクセス解析ツールや広告SDKも組み込んでいません。</li>
+</ul>
+
+<h2>外部送信について</h2>
+<ul>
+<li>マイブレンドを保存したとき、ランキング集計のため<strong>配合キー（銘柄名と比率のみ。ブレンド名や個人を特定する情報は含みません）</strong>を、Google Apps Script上の集計先へ送信します。同じ配合のカウントは1端末につき1回だけ送信します。</li>
+<li>「アプリ化して欲しい」ボタンを押したとき、希望数の集計のため固定のキー（want-app）を同じ集計先へ送信します。1端末につき1回だけです。</li>
+<li>ランキングと希望数の表示のため、集計結果を集計先から取得します。</li>
+<li>送信・取得の際、接続先（Google）や配信元（GitHub Pages）のサーバーに、IPアドレスなどの接続情報が記録される場合があります。各社の取り扱いは各社のプライバシーポリシーに従います。</li>
+<li>「感想・要望」フォーム（Googleフォーム）へ入力して送信した内容（種類・内容・任意の連絡先）は、対応のために運営者が受け取ります。連絡先は返信が必要な場合のみご記入ください。</li>
+<li>シェアリンクには、配合・焙煎度・温度と、入力したブレンド名がURLに含まれます。リンクを渡した相手はその内容を見ることができます。</li>
+</ul>
+
+<h2>広告（アフィリエイト）について</h2>
+<p>豆の購入リンク（Amazon・楽天市場）はアフィリエイトリンクです。リンク先では、各社のポリシーに基づきCookie等が使われる場合があります。購入の有無や購入内容が運営者に通知されることはありません。</p>
+
+<h2>保存期間と削除</h2>
+<ul>
+<li>端末内に保存されたマイブレンドは、アプリ内の「削除」ボタン、またはブラウザのサイトデータ削除でいつでも消せます。押下済みフラグ等もブラウザのサイトデータ削除で消えます。</li>
+<li>集計先に送られた配合キーと希望数は、個人と結びつかない集計値として、ランキング表示のために保持します。個人を特定できないため、個別の削除には対応できません。</li>
+<li>感想・要望フォームの回答は、対応に必要な期間保持し、不要になったものから削除します。</li>
+</ul>
+
+<h2>お問い合わせ</h2>
+<p>本ポリシーやデータの取り扱いに関するお問い合わせは、<a href="mailto:jolly-molly@muse.ai">jolly-molly@muse.ai</a> までご連絡ください。</p>
+<p>運営者共通のプライバシーポリシーは <a href="https://yuichiro-morimoto.github.io/privacy/">こちら</a> にあります。本アプリについては、本ページの記載が優先します。</p>
+</div>
+<footer>
+<p><a href="index.html">マメ×マメに戻る</a>　｜　©マメ×マメ　made by Molly</p>
+</footer>
+</main>
+</body>
+</html>
